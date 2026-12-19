@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_oppus"
+        android:label="Oppus Charge"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- Legacy Xposed metadata: LSPosed supports this module format. -->
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="SystemUI charging animation replacement and runtime hook discovery." />
+        <meta-data android:name="xposedminversion" android:value="93" />
+
+        <activity
+            android:name=".ChargePreviewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Only non-sensitive animation settings and diagnostic lines are exposed. -->
+        <provider
+            android:name=".XposedSettingsProvider"
+            android:authorities="com.oppus.charge.settings"
+            android:exported="true"
+            android:grantUriPermissions="false" />
+    </application>
+</manifest>
